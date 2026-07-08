@@ -1,0 +1,3 @@
+[submodule "channel-adapter"]
+	path = channel-adapter
+	url = https://github.com/ca0t/channel-adapter.git
