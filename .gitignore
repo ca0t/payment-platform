@@ -1,6 +1,5 @@
 /plugins/
 /.idea/
-/channel-adapter/
 /**/target/
 .DS_Store
 *.iml
