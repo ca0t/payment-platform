@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformIdempotentRecordMapper">
+
+    <!--
+      INSERT IGNORE：主键冲突时静默忽略，无需业务层 try-catch。
+      MP 的 BaseMapper.insert() 遇到重复主键会抛异常，所以这里用自定义 SQL。
+    -->
+    <insert id="insertIgnore" parameterType="com.pay.domain.entity.PlatformIdempotentRecordDO">
+        INSERT IGNORE INTO platform_idempotent_record (idempotent_key, biz_no, created_at)
+        VALUES (#{idempotentKey}, #{bizNo}, NOW())
+    </insert>
+
+</mapper>

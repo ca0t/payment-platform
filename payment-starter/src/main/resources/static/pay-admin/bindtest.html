@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>支付中台 · 绑卡规则流程测试</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="bindtest">
+  <style>
+    /* 仅 bindtest 页面生效的样式（覆盖全局） */
+    body[data-page="bindtest"] .content { padding: 16px; }
+    /* 调整左右列：左（手机）固定宽度，右侧自适应 */
+    body[data-page="bindtest"] #bindtest-root .bt-grid {
+      display: grid; grid-template-columns: 420px minmax(0,1fr); gap: 16px; align-items: start;
+    }
+    /* 手机外观更紧凑 */
+    body[data-page="bindtest"] .phone-sim {
+      height: 810px;
+      background: transparent; /* 去掉黑底 */
+      border: none;            /* 去掉边框 */
+      padding: 0;              /* 去掉外层留白，使仅显示屏幕 */
+      box-shadow: 0 8px 20px rgba(0,0,0,.20); /* 轻微阴影 */
+    }
+    /* 规则流程（顶部步骤条） */
+    body[data-page="bindtest"] .flow-steps { display:flex; flex-wrap:wrap; gap:10px; }
+    body[data-page="bindtest"] .flow-step { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; border:1px solid #e8eef5; background:#fff; }
+    body[data-page="bindtest"] .flow-step__idx { width:22px; height:22px; border-radius:999px; background:#e6f4ff; color:#0958d9; font-weight:700; font-size:12px; display:inline-flex; align-items:center; justify-content:center; }
+    body[data-page="bindtest"] .flow-step--current { border-color:#91caff; box-shadow:0 4px 12px rgba(22,119,255,.12); }
+    body[data-page="bindtest"] .flow-step--current .flow-step__idx { background:#1677ff; color:#fff; }
+    body[data-page="bindtest"] .flow-caption { margin-top:8px; color:#666; font-size:12px; }
+    body[data-page="bindtest"] .bt-dual-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; align-items:start; }
+    body[data-page="bindtest"] .bt-log-list { display:flex; flex-direction:column; gap:12px; max-height:420px; overflow:auto; }
+    body[data-page="bindtest"] .bt-log-item { border:1px solid #e8eef5; border-radius:8px; background:#fafcff; padding:12px; }
+    body[data-page="bindtest"] .bt-log-title { font-size:13px; font-weight:600; color:#1f1f1f; }
+    body[data-page="bindtest"] .bt-log-time { margin-top:4px; font-size:12px; color:#8c8c8c; }
+    body[data-page="bindtest"] .bt-log-pre { margin-top:8px; padding:10px; border-radius:6px; background:#1e1e1e; color:#d4d4d4; font-size:12px; line-height:1.5; white-space:pre-wrap; word-break:break-all; overflow:auto; }
+    @media (max-width: 1200px) {
+      body[data-page="bindtest"] .bt-dual-grid { grid-template-columns:1fr; }
+    }
+  </style>
+  <div class="main" style="margin-left:0">
+    <div class="topbar">
+      <span class="topbar-title">绑卡规则流程测试</span>
+    </div>
+    <div class="content">
+      <div id="bindtest-root"></div>
+    </div>
+  </div>
+
+  <script>
+    // 根据当前页面路径计算后台 API 前缀
+    window.__PAYMENT_ADMIN_BASE__ = window.location.pathname
+      .replace(/\/bindtest\.html$/, '')
+      .replace(/\/$/, '');
+  </script>
+
+  <script src="js/admin.js"></script>
+  <script src="js/bindtest.js"></script>
+</body>
+</html>

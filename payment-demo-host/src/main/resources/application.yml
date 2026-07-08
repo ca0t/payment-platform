@@ -1,0 +1,55 @@
+server:
+  port: 9090
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/payment?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&useLegacyDatetimeCode=false
+    username: root
+    password: 123456
+  redis:
+    # 地址
+    host: 127.0.0.1
+    # 端口，默认为6379
+    port: 6379
+    # 密码
+    password: 123456
+    database: 6 # 数据库索引    # 连接超时时间
+    timeout: 10s
+
+logging:
+  level:
+    com.pay: debug
+
+# PageHelper分页插件
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+
+payment:
+  order-no:
+    prefix: ${PAYMENT_ORDER_NO_PREFIX:}  # 平台订单号前缀，默认不追加
+
+  db:
+    # true  = 启动时自动执行 CREATE TABLE IF NOT EXISTS（幂等安全，开发/测试推荐）
+    # false = 不自动建表，手动执行 DDL（生产环境推荐，走 DBA 审批）
+    auto-ddl: false
+
+  idempotent:
+    redis-ttl-hours: 168      # 幂等 key 在 Redis 的过期时间（小时），默认 7 天
+
+  result-inbox:
+    consumer-enabled: true
+
+  compensation:
+    enabled: true             # 是否开启补偿任务注册和调度
+    retry-intervals: 30,60,120,300,600,1800,3600   # 指数退避间隔（秒）
+    max-retry: 10             # 超限后状态变为 EXHAUSTED，需人工介入
+    poll-size: 100            # 每次补偿调度扫描的最大任务数
+
+  admin:
+    enabled: true             # 是否开启内置管理后台
+    path-prefix: /payment-admin  # 管理后台路径前缀，避免与宿主路径冲突
+
+  aes-key: ${AES_KEY:00000000000000000000000000000000}   # 32位16进制，生产通过环境变量注入

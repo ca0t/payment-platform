@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<title>支付中台 · 管理后台</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── 侧边栏 ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-dot"></span>
+      <span class="logo-text">支付中台</span>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-group-label">通道管理</div>
+      <div class="nav-item" data-page="adapter" onclick="navigateTo('adapter')">
+        <span class="nav-icon">🧩</span>
+        <span class="nav-label">适配器</span>
+      </div>
+      <div class="nav-item" data-page="channel" onclick="navigateTo('channel')">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">通道配置</span>
+      </div>
+      <div class="nav-item" data-page="route" onclick="navigateTo('route')">
+        <span class="nav-icon">⇄</span>
+        <span class="nav-label">路由规则</span>
+      </div>
+      <div class="nav-item" data-page="deductrule" onclick="navigateTo('deductrule')">
+        <span class="nav-icon">💸</span>
+        <span class="nav-label">代扣规则</span>
+      </div>
+      <div class="nav-item" data-page="bindroute" onclick="navigateTo('bindroute')">
+        <span class="nav-icon">🪪</span>
+        <span class="nav-label">绑卡规则</span>
+      </div>
+
+      <div class="nav-group-label">业务查询</div>
+      <div class="nav-item" data-page="bindrecord" onclick="navigateTo('bindrecord')">
+        <span class="nav-icon">💳</span>
+        <span class="nav-label">绑卡记录</span>
+      </div>
+      <div class="nav-item" data-page="bindgroup" onclick="navigateTo('bindgroup')">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-label">绑卡组流程</span>
+      </div>
+      <div class="nav-item" data-page="payoutorder" onclick="navigateTo('payoutorder')">
+        <span class="nav-icon">🏦</span>
+        <span class="nav-label">代付订单</span>
+      </div>
+      <div class="nav-item" data-page="payrecord" onclick="navigateTo('payrecord')">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">支付订单</span>
+      </div>
+      <div class="nav-item" data-page="refundorder" onclick="navigateTo('refundorder')">
+        <span class="nav-icon">↩</span>
+        <span class="nav-label">退款订单</span>
+      </div>
+
+      <div class="nav-group-label">运维工具</div>
+      <div class="nav-item" data-page="tradetest" onclick="navigateTo('tradetest')">
+        <span class="nav-icon">🧪</span>
+        <span class="nav-label">交易测试</span>
+      </div>
+      <div class="nav-item" data-page="channelbank" onclick="navigateTo('channelbank')">
+        <span class="nav-icon">🏛</span>
+        <span class="nav-label">银行配置</span>
+      </div>
+      <div class="nav-item" data-page="compensation" onclick="navigateTo('compensation')">
+        <span class="nav-icon">🔄</span>
+        <span class="nav-label">补偿任务</span>
+      </div>
+      <div class="nav-item" data-page="oplog" onclick="navigateTo('oplog')">
+        <span class="nav-icon">📨</span>
+        <span class="nav-label">业务日志</span>
+      </div>
+      <div class="nav-item" data-page="plugin" onclick="navigateTo('plugin')">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">插件管理</span>
+      </div>
+      <div class="nav-item" data-page="pluginhistory" onclick="navigateTo('pluginhistory')">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">扫描日志</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── 主区域 ── -->
+  <div class="main">
+    <div class="breadcrumb">
+      <span class="breadcrumb-title" id="topbar-title">适配器</span>
+      <span class="breadcrumb-path" id="breadcrumb-path">支付中台 / 通道管理 / 适配器</span>
+      <div class="breadcrumb-actions">
+        <select id="theme-selector" class="theme-select" onchange="switchTheme(this.value)">
+          <option value="classic">经典</option>
+          <option value="system">系统</option>
+        </select>
+      </div>
+    </div>
+    <div class="content">
+      <div id="page-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  window.__PAYMENT_ADMIN_BASE__ = window.location.pathname
+    .replace(/\/index\.html$/, '')
+    .replace(/\/$/, '');
+</script>
+
+<!-- 公共工具库（先加载） -->
+<script src="js/admin.js"></script>
+<!-- 各页面模块 -->
+<script src="js/adapter.js"></script>
+<script src="js/plugin.js"></script>
+<script src="js/pluginhistory.js"></script>
+<script src="js/channel.js"></script>
+<script src="js/route.js"></script>
+<script src="js/deductrule.js"></script>
+<script src="js/bindroute.js"></script>
+<script src="js/payrecord.js"></script>
+<script src="js/bindrecord.js"></script>
+<script src="js/bindgroup.js"></script>
+<script src="js/refundorder.js"></script>
+<script src="js/payoutorder.js"></script>
+<script src="js/compensation.js"></script>
+<script src="js/oplog.js"></script>
+<script src="js/tradetest.js"></script>
+<script src="js/channelbank.js"></script>
+
+<script>
+  // 启动：默认进入适配器页
+  navigateTo('adapter');
+</script>
+</body>
+</html>

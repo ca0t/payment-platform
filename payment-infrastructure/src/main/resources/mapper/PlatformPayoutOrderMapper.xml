@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformPayoutOrderMapper">
+
+    <select id="selectByBizOrderNoNullable" resultType="com.pay.domain.entity.PlatformPayoutOrderDO">
+        SELECT *
+        FROM platform_payout_order
+        WHERE biz_order_no = #{bizOrderNo}
+        ORDER BY attempt_no DESC, created_at DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectByChannelTraceNoNullable" resultType="com.pay.domain.entity.PlatformPayoutOrderDO">
+        SELECT * FROM platform_payout_order WHERE channel_trace_no = #{channelTraceNo} LIMIT 1
+    </select>
+
+    <!-- settled_at 在 MySQL 中用 CASE WHEN 处理（XML 中可以用，不在 JPQL/HQL 里） -->
+    <update id="updateStatus">
+        UPDATE platform_payout_order
+        SET status           = #{status},
+            channel_trace_no = #{channelTraceNo},
+            settled_at       = CASE WHEN #{status} = 'SUCCESS' THEN NOW() ELSE settled_at END,
+            fail_code        = CASE WHEN #{status} = 'FAILED' THEN #{failCode} ELSE NULL END,
+            fail_msg         = CASE WHEN #{status} = 'FAILED' THEN #{failMsg} ELSE NULL END,
+            updated_at       = NOW()
+        WHERE payout_no = #{payoutNo}
+          <!--AND status NOT IN ('SUCCESS', 'FAILED')-->
+    </update>
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.payoutNo != null and q.payoutNo != ''">
+                AND payout_no = #{q.payoutNo}
+            </if>
+            <if test="q.bizOrderNo != null and q.bizOrderNo != ''">
+                AND biz_order_no = #{q.bizOrderNo}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.channelTraceNo != null and q.channelTraceNo != ''">
+                AND channel_trace_no = #{q.channelTraceNo}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformPayoutOrderDO">
+        SELECT * FROM platform_payout_order
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

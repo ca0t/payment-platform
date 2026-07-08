@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformResultInboxMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformResultInboxDO">
+        <id column="event_id" property="eventId"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="source_key" property="sourceKey"/>
+        <result column="source_ref" property="sourceRef"/>
+        <result column="op_type" property="opType"/>
+        <result column="channel_code" property="channelCode"/>
+        <result column="channel_trace_no" property="channelTraceNo"/>
+        <result column="biz_no" property="bizNo"/>
+        <result column="result_status" property="resultStatus"/>
+        <result column="payload_json" property="payloadJson"/>
+        <result column="dedupe_key" property="dedupeKey"/>
+        <result column="consume_status" property="consumeStatus"/>
+        <result column="available_at" property="availableAt"/>
+        <result column="retry_count" property="retryCount"/>
+        <result column="max_retry" property="maxRetry"/>
+        <result column="claimed_by" property="claimedBy"/>
+        <result column="claim_until" property="claimUntil"/>
+        <result column="last_error" property="lastError"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="existsByDedupeKey" resultType="boolean">
+        SELECT COUNT(1) &gt; 0
+        FROM platform_result_inbox
+        WHERE dedupe_key = #{dedupeKey}
+    </select>
+
+    <select id="selectAvailable" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_result_inbox
+        WHERE consume_status IN ('NEW', 'RETRY')
+          AND available_at &lt;= #{now}
+        ORDER BY created_at ASC
+        LIMIT #{limit}
+    </select>
+
+    <update id="claim">
+        UPDATE platform_result_inbox
+        SET consume_status = 'PROCESSING',
+            claimed_by = #{claimedBy},
+            claim_until = #{claimUntil},
+            updated_at = NOW()
+        WHERE event_id = #{eventId}
+          AND consume_status IN ('NEW', 'RETRY')
+          AND available_at &lt;= #{now}
+    </update>
+
+    <update id="claimImmediate">
+        UPDATE platform_result_inbox
+        SET consume_status = 'PROCESSING',
+            claimed_by = #{claimedBy},
+            claim_until = #{claimUntil},
+            updated_at = NOW()
+        WHERE event_id = #{eventId}
+          AND consume_status IN ('NEW', 'RETRY')
+    </update>
+
+    <update id="markDone">
+        UPDATE platform_result_inbox
+        SET consume_status = 'DONE',
+            claimed_by = NULL,
+            claim_until = NULL,
+            updated_at = NOW()
+        WHERE event_id = #{eventId}
+    </update>
+
+    <update id="markRetry">
+        UPDATE platform_result_inbox
+        SET consume_status = 'RETRY',
+            retry_count = retry_count + 1,
+            available_at = #{availableAt},
+            claimed_by = NULL,
+            claim_until = NULL,
+            last_error = #{lastError},
+            updated_at = NOW()
+        WHERE event_id = #{eventId}
+    </update>
+
+    <update id="markDead">
+        UPDATE platform_result_inbox
+        SET consume_status = 'DEAD',
+            retry_count = retry_count + 1,
+            claimed_by = NULL,
+            claim_until = NULL,
+            last_error = #{lastError},
+            updated_at = NOW()
+        WHERE event_id = #{eventId}
+    </update>
+
+</mapper>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformOpLogMapper">
+
+    <!-- BaseMapper 已提供 insert / selectById，此处只定义自定义 SQL -->
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ResultMap：列名 → 字段名（开启 map-underscore-to-camel-case 后
+         简单字段可省略，但 TEXT/大字段显式写出更清晰）
+         ═══════════════════════════════════════════════════════════════════ -->
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformOpLogDO">
+        <id     column="id"               property="id"/>
+        <result column="biz_no"           property="bizNo"/>
+        <result column="op_type"          property="opType"/>
+        <result column="channel_code"     property="channelCode"/>
+        <result column="req_source"       property="reqSource"/>
+        <result column="biz_request"      property="bizRequest"/>
+        <result column="channel_request"  property="channelRequest"/>
+        <result column="channel_response" property="channelResponse"/>
+        <result column="result_status"    property="resultStatus"/>
+        <result column="fail_code"        property="failCode"/>
+        <result column="fail_msg"         property="failMsg"/>
+        <result column="duration_ms"      property="durationMs"/>
+        <result column="trace_id"         property="traceId"/>
+        <result column="operator"         property="operator"/>
+        <result column="server_ip"        property="serverIp"/>
+        <result column="created_at"       property="createdAt"/>
+    </resultMap>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         写操作
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!--
+      第二阶段：补充发往三方的请求参数。
+      只更新 channel_request，其余字段不动。
+      调用时机：Adapter.initiatePay/initiateBind 等调用前。
+    -->
+    <update id="updateChannelRequest">
+        UPDATE platform_op_log
+        SET channel_request = #{channelRequest}
+        WHERE id = #{id}
+    </update>
+
+    <!--
+      第三阶段：补充三方响应、最终状态、耗时。
+      调用时机：Adapter 调用返回后立即执行。
+      failCode / failMsg 在成功时传 null，UPDATE SET null 不影响查询。
+    -->
+    <update id="updateChannelResponse">
+        UPDATE platform_op_log
+        SET channel_response = #{channelResponse},
+            result_status    = #{resultStatus},
+            fail_code        = #{failCode},
+            fail_msg         = #{failMsg},
+            duration_ms      = #{durationMs}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateBizResult">
+        UPDATE platform_op_log
+        SET channel_response = #{channelResponse},
+            result_status    = #{resultStatus},
+            fail_code        = #{failCode},
+            fail_msg         = #{failMsg}
+        WHERE id = #{id}
+    </update>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         查操作
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!--
+      按业务单号查完整操作链路，时间正序。
+      常用于管理后台「查看这笔订单的所有操作记录」。
+    -->
+    <select id="selectByBizNo" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_op_log
+        WHERE biz_no = #{bizNo}
+        ORDER BY created_at ASC
+    </select>
+
+    <!--
+      按通道 + 时间范围查询。
+      常用于日对账：拉取某通道昨日所有操作记录与通道账单核对。
+      注意：biz_request / channel_request / channel_response 是 TEXT，
+      对账时不需要报文内容可在业务层过滤，避免大字段传输开销。
+    -->
+    <select id="selectByChannelAndTimeRange" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_op_log
+        WHERE channel_code = #{channelCode}
+          AND created_at  &gt;= #{startTime}
+          AND created_at  &lt;  #{endTime}
+        ORDER BY created_at ASC
+    </select>
+
+    <!--
+      按 traceId 查询，跨系统串联链路。
+      traceId 由调用方写入 MDC，Payment 在 INSERT 时从 MDC 读取并落库。
+    -->
+    <select id="selectByTraceId" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_op_log
+        WHERE trace_id = #{traceId}
+        ORDER BY created_at ASC
+    </select>
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.bizNo != null and q.bizNo != ''">
+                AND biz_no = #{q.bizNo}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.opType != null">
+                AND op_type = #{q.opType}
+            </if>
+            <if test="q.reqSource != null">
+                AND req_source = #{q.reqSource}
+            </if>
+            <if test="q.traceId != null and q.traceId != ''">
+                AND trace_id = #{q.traceId}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_op_log
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

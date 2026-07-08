@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformChannelSupportedBankMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformChannelSupportedBankDO">
+        <id column="id" property="id"/>
+        <result column="channel_code" property="channelCode"/>
+        <result column="bank_name" property="bankName"/>
+        <result column="bank_code" property="bankCode"/>
+        <result column="bank_short_name" property="bankShortName"/>
+        <result column="bank_card_code" property="bankCardCode"/>
+        <result column="bank_card_cnaps" property="bankCardCnaps"/>
+        <result column="support_type" property="supportType"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectByChannelCode" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_channel_supported_bank
+        WHERE channel_code = #{channelCode}
+        ORDER BY status DESC, support_type ASC, updated_at DESC, id DESC
+    </select>
+
+    <select id="selectByQuery" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_channel_supported_bank
+        <where>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (
+                    bank_name LIKE CONCAT('%', #{q.keyword}, '%')
+                    OR bank_code LIKE CONCAT('%', #{q.keyword}, '%')
+                    OR bank_short_name LIKE CONCAT('%', #{q.keyword}, '%')
+                    OR bank_card_code LIKE CONCAT('%', #{q.keyword}, '%')
+                    OR bank_card_cnaps LIKE CONCAT('%', #{q.keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY status DESC, support_type ASC, updated_at DESC, id DESC
+    </select>
+
+    <select id="selectSupportedMatchNullable" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_channel_supported_bank
+        WHERE channel_code = #{channelCode}
+          AND status = 1
+          AND support_type = 'SUPPORTED'
+          AND (
+            <if test="bankName != null and bankName != ''">
+                bank_name = #{bankName}
+            </if>
+            <if test="bankName != null and bankName != '' and bankShortName != null and bankShortName != ''">
+                OR
+            </if>
+            <if test="bankShortName != null and bankShortName != ''">
+                UPPER(bank_short_name) = UPPER(#{bankShortName})
+            </if>
+          )
+        ORDER BY updated_at DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectUnsupportedMatchNullable" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_channel_supported_bank
+        WHERE channel_code = #{channelCode}
+          AND status = 1
+          AND support_type = 'UNSUPPORTED'
+          AND (
+            <if test="bankName != null and bankName != ''">
+                bank_name = #{bankName}
+            </if>
+            <if test="bankName != null and bankName != '' and bankShortName != null and bankShortName != ''">
+                OR
+            </if>
+            <if test="bankShortName != null and bankShortName != ''">
+                UPPER(bank_short_name) = UPPER(#{bankShortName})
+            </if>
+          )
+        ORDER BY updated_at DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectByChannelCodeAndBankCodeNullable" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_channel_supported_bank
+        WHERE channel_code = #{channelCode}
+          AND bank_code = #{bankCode}
+        LIMIT 1
+    </select>
+
+    <update id="updateByIdSelective" parameterType="com.pay.domain.entity.PlatformChannelSupportedBankDO">
+        UPDATE platform_channel_supported_bank
+        SET channel_code = #{channelCode},
+            bank_name = #{bankName},
+            bank_code = #{bankCode},
+            bank_short_name = #{bankShortName},
+            bank_card_code = #{bankCardCode},
+            bank_card_cnaps = #{bankCardCnaps},
+            support_type = #{supportType},
+            status = #{status},
+            remark = #{remark},
+            updated_by = #{updatedBy}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformChannelConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformChannelConfigDO">
+        <id     column="channel_code"          property="channelCode"/>
+        <result column="channel_name"          property="channelName"/>
+        <result column="adapter_type"          property="adapterType"/>
+        <result column="merchant_id"           property="merchantId"/>
+        <result column="app_id"                property="appId"/>
+        <result column="api_url"               property="apiUrl"/>
+        <result column="sign_scheme"           property="signScheme"/>
+		<result column="secret_key"            property="secretKey"/>
+		<result column="private_key_enc"       property="privateKeyEnc"/>
+        <result column="public_key"            property="publicKey"/>
+        <result column="md5_secret_enc"        property="md5SecretEnc"/>
+        <result column="cert_private_path"    property="certPrivatePath"/>
+        <result column="cert_public_path"     property="certPublicPath"/>
+        <result column="cert_password"         property="certPassword"/>
+        <result column="bind_callback_url"     property="bindCallbackUrl"/>
+        <result column="pay_callback_url"      property="payCallbackUrl"/>
+        <result column="payout_callback_url"   property="payoutCallbackUrl"/>
+        <result column="refund_callback_url"   property="refundCallbackUrl"/>
+        <result column="bind_modes"            property="bindModes"/>
+        <result column="pay_modes"             property="payModes"/>
+        <result column="payout_modes"          property="payoutModes"/>
+        <result column="refund_modes"          property="refundModes"/>
+        <result column="result_modes"          property="resultModes"/>
+        <result column="extra_config"          property="extraConfig"/>
+        <result column="status"                property="status"/>
+        <result column="support_bind"          property="supportBind"/>
+        <result column="support_pay"           property="supportPay"/>
+        <result column="support_payout"        property="supportPayout"/>
+        <result column="support_refund"        property="supportRefund"/>
+        <result column="support_unbind"        property="supportUnbind"/>
+        <result column="support_cancel"        property="supportCancel"/>
+        <result column="callback_timeout_sec"  property="callbackTimeoutSec"/>
+        <result column="updated_at"            property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM platform_channel_config
+    </select>
+
+    <select id="selectByChannelCode" resultMap="BaseResultMap">
+        SELECT * FROM platform_channel_config WHERE channel_code = #{channelCode} LIMIT 1
+    </select>
+
+    <update id="updateByChannelCode" parameterType="com.pay.domain.entity.PlatformChannelConfigDO">
+		UPDATE platform_channel_config
+		SET channel_name = #{channelName},
+		adapter_type = #{adapterType},
+		api_url = #{apiUrl},
+		sign_scheme = #{signScheme},
+		merchant_id = #{merchantId},
+		app_id = #{appId},
+		secret_key = #{secretKey},
+		private_key_enc = #{privateKeyEnc},
+		public_key = #{publicKey},
+		md5_secret_enc = #{md5SecretEnc},
+		cert_private_path = #{certPrivatePath},
+		cert_public_path = #{certPublicPath},
+		cert_password = #{certPassword},
+		bind_callback_url = #{bindCallbackUrl},
+		pay_callback_url = #{payCallbackUrl},
+		payout_callback_url = #{payoutCallbackUrl},
+		refund_callback_url = #{refundCallbackUrl},
+		bind_modes = #{bindModes},
+		pay_modes = #{payModes},
+		payout_modes = #{payoutModes},
+		refund_modes = #{refundModes},
+		result_modes = #{resultModes},
+		extra_config = #{extraConfig},
+		status = #{status},
+		support_bind = #{supportBind},
+		support_pay = #{supportPay},
+		support_payout = #{supportPayout},
+		support_refund = #{supportRefund},
+		support_unbind = #{supportUnbind},
+		support_cancel = #{supportCancel},
+		callback_timeout_sec = #{callbackTimeoutSec}
+		<if test="updatedAt != null">
+			, updated_at = #{updatedAt}
+		</if>
+		WHERE channel_code = #{channelCode}
+	</update>
+
+</mapper>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBindGroupMapper">
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.groupNo != null and q.groupNo != ''">
+                AND group_no = #{q.groupNo}
+            </if>
+            <if test="q.userId != null">
+                AND user_id = #{q.userId}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.currentChannelCode != null and q.currentChannelCode != ''">
+                AND current_channel_code = #{q.currentChannelCode}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+            <if test="q.userIdList != null and q.userIdList.size() > 0 ">
+                and user_id IN
+                <foreach collection="param1.userIdList" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformBindGroupDO">
+        SELECT *
+        FROM platform_bind_group
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectLatestByUserIdAndStatusNullable" resultType="com.pay.domain.entity.PlatformBindGroupDO">
+        SELECT *
+        FROM platform_bind_group
+        WHERE user_id = #{userId}
+          AND status = #{status}
+        ORDER BY created_at DESC, updated_at DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectReplaceableGroups" resultType="com.pay.domain.entity.PlatformBindGroupDO">
+        SELECT *
+        FROM platform_bind_group
+        WHERE user_id = #{userId}
+        AND group_no = #{changeGroupNo}
+        AND status = 'SUCCESS'
+    </select>
+
+    <select id="selectProcessingGroupsByCreateParams" resultType="com.pay.domain.entity.PlatformBindGroupDO">
+        SELECT *
+        FROM platform_bind_group
+        WHERE user_id = #{userId}
+          AND bank_card_no_enc = #{bankCardNoEnc}
+          AND route_snapshot = #{routeSnapshot}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+          <choose>
+              <when test="bankCodeSnapshot == null">
+                  AND bank_code_snapshot IS NULL
+              </when>
+              <otherwise>
+                  AND bank_code_snapshot = #{bankCodeSnapshot}
+              </otherwise>
+          </choose>
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="invalidateByGroupNos">
+        UPDATE platform_bind_group
+        SET status = 'FAILED',
+            fail_reason = #{failReason},
+            current_bind_order_no = NULL,
+            current_channel_code = NULL
+        WHERE group_no IN
+        <foreach collection="groupNos" item="groupNo" open="(" separator="," close=")">
+            #{groupNo}
+        </foreach>
+    </update>
+</mapper>

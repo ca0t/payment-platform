@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBillRouteConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformBillRouteConfigDO">
+        <id     column="id"           property="id"/>
+        <result column="bill_type"    property="billType"/>
+        <result column="bill_type_desc" property="billTypeDesc"/>
+        <result column="channel_code" property="channelCode"/>
+        <result column="sort"         property="sort"/>
+        <result column="updated_by"   property="updatedBy"/>
+        <result column="updated_at"   property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectAllOrderByBillType" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_bill_route_config
+        ORDER BY bill_type ASC, sort ASC, id ASC, channel_code ASC
+    </select>
+
+    <select id="selectByBillType" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_bill_route_config
+        WHERE bill_type = #{billType}
+        ORDER BY sort ASC, id ASC, channel_code ASC
+    </select>
+
+    <select id="selectByBillTypeAndChannelCode" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_bill_route_config
+        WHERE bill_type = #{billType}
+          AND channel_code = #{channelCode}
+        LIMIT 1
+    </select>
+
+    <delete id="deleteByBillType">
+        DELETE FROM platform_bill_route_config
+        WHERE bill_type = #{billType}
+    </delete>
+
+</mapper>

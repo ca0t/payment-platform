@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBindRouteConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformBindRouteConfigDO">
+        <id column="channel_code" property="channelCode"/>
+        <result column="status" property="status"/>
+        <result column="sort" property="sort"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectAllOrderBySort" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_bind_route_config
+        ORDER BY sort ASC, updated_at DESC
+    </select>
+
+    <select id="selectMaxSort" resultType="java.lang.Integer">
+        SELECT MAX(sort) FROM platform_bind_route_config
+    </select>
+
+    <update id="updateByChannelCode" parameterType="com.pay.domain.entity.PlatformBindRouteConfigDO">
+        UPDATE platform_bind_route_config
+        SET status = #{status},
+            sort = #{sort},
+            updated_by = #{updatedBy}
+        WHERE channel_code = #{channelCode}
+    </update>
+
+</mapper>

@@ -1,0 +1,399 @@
+### =============================================
+# 支付中台 API 测试 — 路径 /payment-test-api
+# 在 IntelliJ IDEA 中打开此文件，点击左侧绿色箭头发送请求
+# 文档：https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html
+### =============================================
+
+### 变量定义（可在底部 .http file env 或 Run Config 中覆盖）
+@host = http://localhost:8080
+
+
+# ============================================================
+# 通道配置
+# ============================================================
+
+### 查询所有通道配置
+GET {{{host}}}/payment-test-api/channel-config/all
+
+### 按通道编码查询
+GET {{{host}}}/payment-test-api/channel-config/by-code/{{channelCode}}
+
+### 按适配器类型查询
+GET {{{host}}}/payment-test-api/channel-config/by-adapter-type?adapterType=xxx
+
+### 条件查询通道配置
+POST {{{host}}}/payment-test-api/channel-config/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 支付单
+# ============================================================
+
+### 按支付单号查询
+GET {{{host}}}/payment-test-api/pay-order/by-pay-no/{{payNo}}
+
+### 按通道流水号查询
+GET {{{host}}}/payment-test-api/pay-order/by-channel-trace-no/{{channelTraceNo}}
+
+### 按业务账单号查询
+GET {{{host}}}/payment-test-api/pay-order/by-biz-bill-no?bizBillNo=xxx
+
+### 条件查询支付单
+POST {{{host}}}/payment-test-api/pay-order/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 退款单
+# ============================================================
+
+### 按退款单号查询
+GET {{{host}}}/payment-test-api/refund-order/by-refund-no/{{refundNo}}
+
+### 按通道流水号查询
+GET {{{host}}}/payment-test-api/refund-order/by-channel-trace-no/{{channelTraceNo}}
+
+### 按支付单号查询
+GET {{{host}}}/payment-test-api/refund-order/by-pay-no?payNo=xxx
+
+### 条件查询退款单
+POST {{{host}}}/payment-test-api/refund-order/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 代付单
+# ============================================================
+
+### 按代付单号查询
+GET {{{host}}}/payment-test-api/payout-order/by-payout-no/{{payoutNo}}
+
+### 按业务订单号查询
+GET {{{host}}}/payment-test-api/payout-order/by-biz-order-no/{{bizOrderNo}}
+
+### 按通道流水号查询
+GET {{{host}}}/payment-test-api/payout-order/by-channel-trace-no/{{channelTraceNo}}
+
+### 条件查询代付单
+POST {{{host}}}/payment-test-api/payout-order/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 代付配置
+# ============================================================
+
+### 查询所有代付配置
+GET {{{host}}}/payment-test-api/payout-config/all
+
+### 按配置Key查询
+GET {{{host}}}/payment-test-api/payout-config/by-key/{{configKey}}
+
+### 查询全局代付通道
+GET {{{host}}}/payment-test-api/payout-config/payout-channel
+
+### 条件查询代付配置
+POST {{{host}}}/payment-test-api/payout-config/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 绑卡
+# ============================================================
+
+### 按ID查询绑卡记录
+GET {{{host}}}/payment-test-api/bind-card/{{id}}
+
+### 按用户ID查询
+GET {{{host}}}/payment-test-api/bind-card/by-user/{{userId}}
+
+### 按用户ID+状态查询
+GET {{{host}}}/payment-test-api/bind-card/by-user-and-status?userId=1&status=ACTIVE
+
+### 按用户ID+通道查询
+GET {{{host}}}/payment-test-api/bind-card/by-user-and-channel?userId=1&channelCode=xxx
+
+### 条件查询绑卡记录
+POST {{{host}}}/payment-test-api/bind-card/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 绑卡单
+# ============================================================
+
+### 按绑卡单号查询
+GET {{{host}}}/payment-test-api/bind-order/by-bind-order-no/{{bindOrderNo}}
+
+### 按通道流水号查询
+GET {{{host}}}/payment-test-api/bind-order/by-channel-trace-no/{{channelTraceNo}}
+
+### 按绑卡组号查询
+GET {{{host}}}/payment-test-api/bind-order/by-group-no?groupNo=xxx
+
+### 条件查询绑卡单
+POST {{{host}}}/payment-test-api/bind-order/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 绑卡组
+# ============================================================
+
+### 按组号查询绑卡组
+GET {{{host}}}/payment-test-api/bind-group/{{groupNo}}
+
+### 按用户ID查询
+GET {{{host}}}/payment-test-api/bind-group/by-user/{{userId}}
+
+### 按用户ID+状态查询
+GET {{{host}}}/payment-test-api/bind-group/by-user-and-status?userId=1&status=SUCCESS
+
+### 按用户ID+通道查询
+GET {{{host}}}/payment-test-api/bind-group/by-user-and-channel?userId=1&channelCode=xxx
+
+### 条件查询绑卡组
+POST {{{host}}}/payment-test-api/bind-group/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 账单路由
+# ============================================================
+
+### 查询所有账单路由
+GET {{{host}}}/payment-test-api/bill-route/all
+
+### 按账单类型查询
+GET {{{host}}}/payment-test-api/bill-route/by-bill-type?type=xxx
+
+### 条件查询账单路由
+POST {{{host}}}/payment-test-api/bill-route/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 账单支付会话
+# ============================================================
+
+### 按业务账单号查询
+GET {{{host}}}/payment-test-api/bill-session/by-biz-bill-no?bizBillNo=xxx
+
+### 条件查询账单支付会话
+POST {{{host}}}/payment-test-api/bill-session/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 绑卡路由
+# ============================================================
+
+### 查询所有绑卡路由
+GET {{{host}}}/payment-test-api/bind-route/all
+
+### 按通道编码查询
+GET {{{host}}}/payment-test-api/bind-route/by-channel-code/{{channelCode}}
+
+### 条件查询绑卡路由
+POST {{{host}}}/payment-test-api/bind-route/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 通道适配器
+# ============================================================
+
+### 查询所有适配器
+GET {{{host}}}/payment-test-api/adapter/all
+
+### 按适配器类型查询
+GET {{{host}}}/payment-test-api/adapter/by-type/{{adapterType}}
+
+### 按来源类型查询
+GET {{{host}}}/payment-test-api/adapter/by-source-type?sourceType=PLUGIN
+
+### 条件查询适配器
+POST {{{host}}}/payment-test-api/adapter/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 通道支持银行
+# ============================================================
+
+### 按通道编码查询支持银行
+GET {{{host}}}/payment-test-api/supported-bank/{{channelCode}}
+
+### 按通道+银行编码查询
+GET {{{host}}}/payment-test-api/supported-bank/by-code-and-bank?channelCode=xxx&bankCode=xxx
+
+### 条件查询支持银行
+POST {{{host}}}/payment-test-api/supported-bank/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 扣款规则
+# ============================================================
+
+### 查询所有扣款规则
+GET {{{host}}}/payment-test-api/deduct-rule/all
+
+### 按通道编码查询
+GET {{{host}}}/payment-test-api/deduct-rule/by-channel-code/{{channelCode}}
+
+### 条件查询扣款规则
+POST {{{host}}}/payment-test-api/deduct-rule/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 补偿任务
+# ============================================================
+
+### 按任务ID查询
+GET {{{host}}}/payment-test-api/compensation/by-task-id/{{taskId}}
+
+### 按业务号查询
+GET {{{host}}}/payment-test-api/compensation/by-biz-no?bizNo=xxx
+
+### 条件查询补偿任务
+POST {{{host}}}/payment-test-api/compensation/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 幂等记录
+# ============================================================
+
+### 按幂等key查询
+GET {{{host}}}/payment-test-api/idempotent/by-key/{{idempotentKey}}
+
+### 按业务号查询
+GET {{{host}}}/payment-test-api/idempotent/by-biz-no?bizNo=xxx
+
+### 条件查询幂等记录
+POST {{{host}}}/payment-test-api/idempotent/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 操作日志
+# ============================================================
+
+### 按ID查询操作日志
+GET {{{host}}}/payment-test-api/oplog/{{id}}
+
+### 按业务号查询
+GET {{{host}}}/payment-test-api/oplog/by-biz-no?bizNo=xxx
+
+### 按traceId查询
+GET {{{host}}}/payment-test-api/oplog/by-trace-id?traceId=xxx
+
+### 条件查询操作日志
+POST {{{host}}}/payment-test-api/oplog/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 插件扫描历史
+# ============================================================
+
+### 按ID查询扫描历史
+GET {{{host}}}/payment-test-api/plugin-history/{{id}}
+
+### 条件查询扫描历史
+POST {{{host}}}/payment-test-api/plugin-history/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}
+
+
+# ============================================================
+# 结果入箱
+# ============================================================
+
+### 按事件ID查询
+GET {{{host}}}/payment-test-api/result-inbox/by-event-id/{{eventId}}
+
+### 按业务号查询
+GET {{{host}}}/payment-test-api/result-inbox/by-biz-no?bizNo=xxx
+
+### 条件查询结果入箱
+POST {{{host}}}/payment-test-api/result-inbox/condition
+Content-Type: application/json
+
+{
+  "key": "value"
+}

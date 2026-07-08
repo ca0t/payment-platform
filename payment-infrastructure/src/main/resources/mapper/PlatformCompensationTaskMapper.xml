@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformCompensationTaskMapper">
+
+    <select id="selectDueTasks" resultType="com.pay.domain.entity.PlatformCompensationTaskDO">
+        SELECT * FROM platform_compensation_task
+        WHERE status = 'PENDING'
+          AND next_query_time &lt;= #{now}
+        ORDER BY next_query_time ASC
+        LIMIT 100
+    </select>
+
+    <select id="existsByBizNoAndStatus" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM platform_compensation_task
+        WHERE biz_no = #{bizNo} AND status = #{status}
+    </select>
+
+    <update id="markDone">
+        UPDATE platform_compensation_task SET status = 'DONE', updated_at = NOW()
+        WHERE task_id = #{taskId}
+    </update>
+
+    <update id="markDoneByBizNoAndOpType">
+        UPDATE platform_compensation_task
+        SET status = 'DONE', updated_at = NOW()
+        WHERE biz_no = #{bizNo}
+          AND op_type = #{opType}
+          AND status = #{status}
+    </update>
+
+    <update id="incrementRetry">
+        UPDATE platform_compensation_task
+        SET retry_count     = retry_count + 1,
+            next_query_time = #{nextQueryTime},
+            updated_at      = NOW()
+        WHERE task_id = #{taskId}
+    </update>
+
+    <update id="claimForQuery">
+        UPDATE platform_compensation_task
+        SET next_query_time = #{claimUntil},
+            updated_at = NOW()
+        WHERE task_id = #{taskId}
+          AND status = 'PENDING'
+          AND next_query_time &lt;= #{now}
+    </update>
+
+    <update id="markExhausted">
+        UPDATE platform_compensation_task SET status = 'EXHAUSTED', updated_at = NOW()
+        WHERE task_id = #{taskId}
+    </update>
+
+
+    <!-- ─── 管理后台 ──────────────────────────────────────────────────── -->
+
+    <update id="resetExhaustedToPending">
+        UPDATE platform_compensation_task
+        SET status          = 'PENDING',
+            retry_count     = 0,
+            next_query_time = NOW(),
+            updated_at      = NOW()
+        WHERE status = 'EXHAUSTED'
+    </update>
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.opType != null">
+                AND op_type = #{q.opType}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.bizNo != null and q.bizNo != ''">
+                AND biz_no = #{q.bizNo}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformCompensationTaskDO">
+        SELECT * FROM platform_compensation_task
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+</mapper>

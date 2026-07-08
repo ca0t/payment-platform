@@ -1,0 +1,2324 @@
+{
+  "info": {
+    "name": "Payment Platform API Test",
+    "description": "支付中台 API 测试集合 — 路径 /payment-test-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "通道配置",
+      "item": [
+        {
+          "name": "查询所有通道配置",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/channel-config/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "channel-config",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道编码查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/channel-config/by-code/{channelCode}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "channel-config",
+                "by-code",
+                ":channelCode"
+              ],
+              "variable": [
+                {
+                  "key": "channelCode",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按适配器类型查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/channel-config/by-adapter-type?adapterType=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "channel-config",
+                "by-adapter-type?adapterType=xxx"
+              ],
+              "query": [
+                {
+                  "key": "adapterType",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询通道配置",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/channel-config/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "channel-config",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "支付单",
+      "item": [
+        {
+          "name": "按支付单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/pay-order/by-pay-no/{payNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "pay-order",
+                "by-pay-no",
+                ":payNo"
+              ],
+              "variable": [
+                {
+                  "key": "payNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道流水号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/pay-order/by-channel-trace-no/{channelTraceNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "pay-order",
+                "by-channel-trace-no",
+                ":channelTraceNo"
+              ],
+              "variable": [
+                {
+                  "key": "channelTraceNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务账单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/pay-order/by-biz-bill-no?bizBillNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "pay-order",
+                "by-biz-bill-no?bizBillNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizBillNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询支付单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/pay-order/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "pay-order",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "退款单",
+      "item": [
+        {
+          "name": "按退款单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/refund-order/by-refund-no/{refundNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "refund-order",
+                "by-refund-no",
+                ":refundNo"
+              ],
+              "variable": [
+                {
+                  "key": "refundNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道流水号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/refund-order/by-channel-trace-no/{channelTraceNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "refund-order",
+                "by-channel-trace-no",
+                ":channelTraceNo"
+              ],
+              "variable": [
+                {
+                  "key": "channelTraceNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按支付单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/refund-order/by-pay-no?payNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "refund-order",
+                "by-pay-no?payNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "payNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询退款单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/refund-order/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "refund-order",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "代付单",
+      "item": [
+        {
+          "name": "按代付单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-order/by-payout-no/{payoutNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-order",
+                "by-payout-no",
+                ":payoutNo"
+              ],
+              "variable": [
+                {
+                  "key": "payoutNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务订单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-order/by-biz-order-no/{bizOrderNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-order",
+                "by-biz-order-no",
+                ":bizOrderNo"
+              ],
+              "variable": [
+                {
+                  "key": "bizOrderNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道流水号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-order/by-channel-trace-no/{channelTraceNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-order",
+                "by-channel-trace-no",
+                ":channelTraceNo"
+              ],
+              "variable": [
+                {
+                  "key": "channelTraceNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询代付单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-order/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-order",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "代付配置",
+      "item": [
+        {
+          "name": "查询所有代付配置",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-config/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-config",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按配置Key查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-config/by-key/{configKey}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-config",
+                "by-key",
+                ":configKey"
+              ],
+              "variable": [
+                {
+                  "key": "configKey",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "查询全局代付通道",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-config/payout-channel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-config",
+                "payout-channel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询代付配置",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/payout-config/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "payout-config",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "绑卡",
+      "item": [
+        {
+          "name": "按ID查询绑卡记录",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-card/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-card",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-card/by-user/{userId}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-card",
+                "by-user",
+                ":userId"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID+状态查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-card/by-user-and-status?userId=1&status=ACTIVE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-card",
+                "by-user-and-status?userId=1&status=ACTIVE"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID+通道查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-card/by-user-and-channel?userId=1&channelCode=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-card",
+                "by-user-and-channel?userId=1&channelCode=xxx"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "channelCode",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询绑卡记录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-card/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-card",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "绑卡单",
+      "item": [
+        {
+          "name": "按绑卡单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-order/by-bind-order-no/{bindOrderNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-order",
+                "by-bind-order-no",
+                ":bindOrderNo"
+              ],
+              "variable": [
+                {
+                  "key": "bindOrderNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道流水号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-order/by-channel-trace-no/{channelTraceNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-order",
+                "by-channel-trace-no",
+                ":channelTraceNo"
+              ],
+              "variable": [
+                {
+                  "key": "channelTraceNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按绑卡组号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-order/by-group-no?groupNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-order",
+                "by-group-no?groupNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "groupNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询绑卡单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-order/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-order",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "绑卡组",
+      "item": [
+        {
+          "name": "按组号查询绑卡组",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-group/{groupNo}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-group",
+                ":groupNo"
+              ],
+              "variable": [
+                {
+                  "key": "groupNo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-group/by-user/{userId}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-group",
+                "by-user",
+                ":userId"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID+状态查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-group/by-user-and-status?userId=1&status=SUCCESS",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-group",
+                "by-user-and-status?userId=1&status=SUCCESS"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "SUCCESS",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按用户ID+通道查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-group/by-user-and-channel?userId=1&channelCode=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-group",
+                "by-user-and-channel?userId=1&channelCode=xxx"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "channelCode",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询绑卡组",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-group/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-group",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "账单路由",
+      "item": [
+        {
+          "name": "查询所有账单路由",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bill-route/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bill-route",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按账单类型查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bill-route/by-bill-type?type=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bill-route",
+                "by-bill-type?type=xxx"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询账单路由",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bill-route/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bill-route",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "账单支付会话",
+      "item": [
+        {
+          "name": "按业务账单号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bill-session/by-biz-bill-no?bizBillNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bill-session",
+                "by-biz-bill-no?bizBillNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizBillNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询账单支付会话",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bill-session/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bill-session",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "绑卡路由",
+      "item": [
+        {
+          "name": "查询所有绑卡路由",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-route/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-route",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道编码查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-route/by-channel-code/{channelCode}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-route",
+                "by-channel-code",
+                ":channelCode"
+              ],
+              "variable": [
+                {
+                  "key": "channelCode",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询绑卡路由",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/bind-route/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "bind-route",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "通道适配器",
+      "item": [
+        {
+          "name": "查询所有适配器",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/adapter/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "adapter",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按适配器类型查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/adapter/by-type/{adapterType}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "adapter",
+                "by-type",
+                ":adapterType"
+              ],
+              "variable": [
+                {
+                  "key": "adapterType",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按来源类型查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/adapter/by-source-type?sourceType=PLUGIN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "adapter",
+                "by-source-type?sourceType=PLUGIN"
+              ],
+              "query": [
+                {
+                  "key": "sourceType",
+                  "value": "PLUGIN",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询适配器",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/adapter/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "adapter",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "通道支持银行",
+      "item": [
+        {
+          "name": "按通道编码查询支持银行",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/supported-bank/{channelCode}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "supported-bank",
+                ":channelCode"
+              ],
+              "variable": [
+                {
+                  "key": "channelCode",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道+银行编码查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/supported-bank/by-code-and-bank?channelCode=xxx&bankCode=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "supported-bank",
+                "by-code-and-bank?channelCode=xxx&bankCode=xxx"
+              ],
+              "query": [
+                {
+                  "key": "channelCode",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "bankCode",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询支持银行",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/supported-bank/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "supported-bank",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "扣款规则",
+      "item": [
+        {
+          "name": "查询所有扣款规则",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/deduct-rule/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "deduct-rule",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "按通道编码查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/deduct-rule/by-channel-code/{channelCode}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "deduct-rule",
+                "by-channel-code",
+                ":channelCode"
+              ],
+              "variable": [
+                {
+                  "key": "channelCode",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询扣款规则",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/deduct-rule/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "deduct-rule",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "补偿任务",
+      "item": [
+        {
+          "name": "按任务ID查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/compensation/by-task-id/{taskId}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "compensation",
+                "by-task-id",
+                ":taskId"
+              ],
+              "variable": [
+                {
+                  "key": "taskId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/compensation/by-biz-no?bizNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "compensation",
+                "by-biz-no?bizNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询补偿任务",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/compensation/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "compensation",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "幂等记录",
+      "item": [
+        {
+          "name": "按幂等key查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/idempotent/by-key/{idempotentKey}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "idempotent",
+                "by-key",
+                ":idempotentKey"
+              ],
+              "variable": [
+                {
+                  "key": "idempotentKey",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/idempotent/by-biz-no?bizNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "idempotent",
+                "by-biz-no?bizNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询幂等记录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/idempotent/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "idempotent",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "操作日志",
+      "item": [
+        {
+          "name": "按ID查询操作日志",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/oplog/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "oplog",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/oplog/by-biz-no?bizNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "oplog",
+                "by-biz-no?bizNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按traceId查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/oplog/by-trace-id?traceId=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "oplog",
+                "by-trace-id?traceId=xxx"
+              ],
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询操作日志",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/oplog/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "oplog",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "插件扫描历史",
+      "item": [
+        {
+          "name": "按ID查询扫描历史",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/plugin-history/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "plugin-history",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询扫描历史",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/plugin-history/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "plugin-history",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "结果入箱",
+      "item": [
+        {
+          "name": "按事件ID查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/result-inbox/by-event-id/{eventId}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "result-inbox",
+                "by-event-id",
+                ":eventId"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按业务号查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/result-inbox/by-biz-no?bizNo=xxx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "result-inbox",
+                "by-biz-no?bizNo=xxx"
+              ],
+              "query": [
+                {
+                  "key": "bizNo",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "条件查询结果入箱",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/payment-test-api/result-inbox/condition",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-test-api",
+                "result-inbox",
+                "condition"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

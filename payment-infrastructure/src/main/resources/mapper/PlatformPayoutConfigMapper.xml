@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformPayoutConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformPayoutConfigDO">
+        <id     column="config_key"   property="configKey"/>
+        <result column="channel_code" property="channelCode"/>
+        <result column="updated_by"   property="updatedBy"/>
+        <result column="updated_at"   property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectByKey" resultMap="BaseResultMap">
+        SELECT * FROM platform_payout_config WHERE config_key = #{configKey} LIMIT 1
+    </select>
+
+    <insert id="upsert" parameterType="com.pay.domain.entity.PlatformPayoutConfigDO">
+        INSERT INTO platform_payout_config (config_key, channel_code, updated_by)
+        VALUES (#{configKey}, #{channelCode}, #{updatedBy})
+        ON DUPLICATE KEY UPDATE
+            channel_code = VALUES(channel_code),
+            updated_by   = VALUES(updated_by)
+    </insert>
+
+</mapper>

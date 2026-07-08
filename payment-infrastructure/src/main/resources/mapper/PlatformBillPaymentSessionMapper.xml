@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBillPaymentSessionMapper">
+
+    <!--
+      乐观锁 CAS 累加 paid_amount。
+      delta > 0：支付成功；delta < 0：退款回滚。
+      返回 0 表示 version 冲突，触发上层 @Retryable 重试。
+    -->
+    <update id="accumulatePaidAmount">
+        UPDATE platform_bill_payment_session
+        SET paid_amount = paid_amount + #{delta},
+            version     = version + 1,
+            updated_at  = NOW()
+        WHERE biz_bill_no = #{bizBillNo}
+          AND version     = #{version}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE platform_bill_payment_session
+        SET status     = #{status},
+            updated_at = NOW()
+        WHERE biz_bill_no = #{bizBillNo}
+    </update>
+
+</mapper>

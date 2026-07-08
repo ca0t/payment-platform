@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBindOrderMapper">
+
+    <select id="selectByChannelTraceNoNullable" resultType="com.pay.domain.entity.PlatformBindOrderDO">
+        SELECT * FROM platform_bind_order WHERE channel_trace_no = #{channelTraceNo} LIMIT 1
+    </select>
+
+    <select id="selectByGroupNoOrderByRouteIndex" resultType="com.pay.domain.entity.PlatformBindOrderDO">
+        SELECT * FROM platform_bind_order
+        WHERE group_no = #{groupNo}
+        ORDER BY route_index ASC, created_at ASC
+    </select>
+
+    <update id="updateStatusAndTraceNo">
+        UPDATE platform_bind_order
+        SET status           = #{status},
+            action           = #{nextAction},
+            channel_trace_no = #{channelTraceNo},
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            updated_at       = NOW()
+        WHERE bind_order_no = #{bindOrderNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="updateToSuccess">
+        UPDATE platform_bind_order
+        SET status     = 'SUCCESS',
+            action           = 'DONE',
+            auth_code  = #{authCode},
+            channel_trace_no = #{channelTraceNo},
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            updated_at = NOW()
+        WHERE bind_order_no = #{bindOrderNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="updateToFailed">
+        UPDATE platform_bind_order
+        SET status      = 'FAILED',
+            action           = 'INITIATE_RETRY',
+            fail_reason = #{failReason},
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            updated_at  = NOW()
+        WHERE bind_order_no = #{bindOrderNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="updateToSkipped">
+        UPDATE platform_bind_order
+        SET status      = 'FAILED',
+            action           = 'SKIPPED',
+            fail_reason = #{skipReason},
+            updated_at  = NOW()
+        WHERE bind_order_no = #{bindOrderNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="forceFailByGroupNos">
+        UPDATE platform_bind_order
+        SET status = 'FAILED',
+            action = 'DONE',
+            fail_reason = #{failReason},
+            updated_at = NOW()
+        WHERE group_no IN
+        <foreach collection="groupNos" item="groupNo" open="(" separator="," close=")">
+            #{groupNo}
+        </foreach>
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.bindOrderNo != null and q.bindOrderNo != ''">
+                AND bind_order_no = #{q.bindOrderNo}
+            </if>
+            <if test="q.userId != null">
+                AND user_id = #{q.userId}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.bindMode != null">
+                AND bind_mode = #{q.bindMode}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.action != null">
+                AND action = #{q.action}
+            </if>
+            <if test="q.channelTraceNo != null and q.channelTraceNo != ''">
+                AND channel_trace_no = #{q.channelTraceNo}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformBindOrderDO">
+        SELECT * FROM platform_bind_order
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformPayOrderMapper">
+
+    <!-- BaseMapper 已处理 insert/selectById，此处只定义自定义 SQL -->
+
+    <!--
+        问题修复：退款场景加行锁，防止并发退款超额。
+        必须在 @Transactional 方法内调用，否则 FOR UPDATE 无效。
+    -->
+    <select id="selectByPayNoNullable" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT * FROM platform_pay_order WHERE pay_no = #{payNo}
+    </select>
+
+    <select id="selectByPayNoForUpdateNullable" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT * FROM platform_pay_order WHERE pay_no = #{payNo} FOR UPDATE
+    </select>
+
+    <select id="selectByChannelTraceNoNullable" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT * FROM platform_pay_order WHERE channel_trace_no = #{channelTraceNo} ORDER BY id DESC LIMIT 1
+    </select>
+
+    <select id="selectByBizBillNo" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT * FROM platform_pay_order WHERE biz_bill_no = #{bizBillNo} ORDER BY created_at DESC, id DESC
+    </select>
+
+    <select id="selectActiveByBizBillNo" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT *
+        FROM platform_pay_order
+        WHERE biz_bill_no = #{bizBillNo}
+          AND status = 'PROCESSING'
+        ORDER BY created_at DESC, id DESC
+    </select>
+
+    <select id="selectExpiredActivePays" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT *
+        FROM platform_pay_order
+        WHERE status ='PROCESSING'
+          AND (
+                (expired_at IS NOT NULL AND expired_at &lt;= #{now})
+                OR
+                (expired_at IS NULL AND created_at &lt;= #{legacyCutoff})
+              )
+        ORDER BY expired_at ASC, created_at ASC, id ASC
+        LIMIT #{limit}
+    </select>
+
+    <select id="countAttempts" resultType="long">
+        SELECT COUNT(1)
+        FROM platform_pay_order
+        WHERE biz_bill_no = #{bizBillNo}
+          AND channel_code = #{channelCode}
+          AND created_at &gt;= #{beginTime}
+          AND created_at &lt; #{endTime}
+    </select>
+
+    <select id="countFailedAttempts" resultType="long">
+        SELECT COUNT(1)
+        FROM platform_pay_order
+        WHERE biz_bill_no = #{bizBillNo}
+          AND channel_code = #{channelCode}
+          AND status = 'FAILED'
+          AND created_at &gt;= #{beginTime}
+          AND created_at &lt; #{endTime}
+    </select>
+
+    <update id="updateStatusAndTraceNo">
+        UPDATE platform_pay_order
+        SET status           = #{status},
+            action           = #{nextAction},
+            channel_trace_no = #{channelTraceNo},
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            updated_at       = NOW(6)
+        WHERE pay_no = #{payNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="updateToSuccess">
+        UPDATE platform_pay_order
+        SET status     = 'SUCCESS',
+            action           = 'NONE',
+            channel_trace_no = COALESCE(#{channelTraceNo}, channel_trace_no),
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            paid_at    = #{paidAt},
+            updated_at = NOW(6)
+        WHERE pay_no = #{payNo}
+          AND (
+              status NOT IN ('SUCCESS', 'FAILED')
+              OR (status = 'FAILED' AND fail_code = 'PAY_EXPIRED')
+          )
+    </update>
+
+    <update id="updateToFailed">
+        UPDATE platform_pay_order
+        SET status     = 'FAILED',
+            action           = 'NONE',
+            channel_trace_no = COALESCE(#{channelTraceNo}, channel_trace_no),
+            redirect_url     = COALESCE(#{redirectUrl}, redirect_url),
+            scene_params     = COALESCE(#{sceneParams}, scene_params),
+            fail_code  = #{failCode},
+            fail_msg   = #{failMsg},
+            updated_at = NOW(6)
+        WHERE pay_no = #{payNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <update id="markRefundSuccess">
+        UPDATE platform_pay_order
+        SET has_refund = 1,
+            updated_at = NOW(6)
+        WHERE pay_no = #{payNo}
+          AND has_refund = 0
+    </update>
+
+
+    <!-- ─── 管理后台分页查询 ──────────────────────────────────────────── -->
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.payNo != null and q.payNo != ''">
+                AND pay_no = #{q.payNo}
+            </if>
+            <if test="q.bizOrderNo != null and q.bizOrderNo != ''">
+                AND biz_order_no = #{q.bizOrderNo}
+            </if>
+            <if test="q.bizBillNo != null and q.bizBillNo != ''">
+                AND biz_bill_no = #{q.bizBillNo}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.paySource != null">
+                AND pay_source = #{q.paySource}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.action != null">
+                AND action = #{q.action}
+            </if>
+            <if test="q.channelTraceNo != null and q.channelTraceNo != ''">
+                AND channel_trace_no = #{q.channelTraceNo}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformPayOrderDO">
+        SELECT * FROM platform_pay_order
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC, id DESC
+    </select>
+</mapper>

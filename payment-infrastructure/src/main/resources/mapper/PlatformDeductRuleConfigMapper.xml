@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformDeductRuleConfigMapper">
+
+    <resultMap id="BaseResultMap" type="com.pay.domain.entity.PlatformDeductRuleConfigDO">
+        <id column="channel_code" property="channelCode"/>
+        <result column="daily_limit" property="dailyLimit"/>
+        <result column="daily_fail_limit" property="dailyFailLimit"/>
+        <result column="monthly_limit" property="monthlyLimit"/>
+        <result column="monthly_fail_limit" property="monthlyFailLimit"/>
+        <result column="support_force_deduct" property="supportForceDeduct"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectAllOrderByChannelCode" resultMap="BaseResultMap">
+        SELECT *
+        FROM platform_deduct_rule_config
+        ORDER BY channel_code ASC
+    </select>
+
+    <delete id="deleteByChannelCode">
+        DELETE FROM platform_deduct_rule_config
+        WHERE channel_code = #{channelCode}
+    </delete>
+
+</mapper>

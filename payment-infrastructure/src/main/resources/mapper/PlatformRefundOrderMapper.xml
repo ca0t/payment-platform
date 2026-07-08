@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformRefundOrderMapper">
+
+    <select id="selectByChannelTraceNoNullable" resultType="com.pay.domain.entity.PlatformRefundOrderDO">
+        SELECT * FROM platform_refund_order WHERE channel_trace_no = #{channelTraceNo} LIMIT 1
+    </select>
+
+    <select id="selectByPayNo" resultType="com.pay.domain.entity.PlatformRefundOrderDO">
+        SELECT * FROM platform_refund_order WHERE pay_no = #{payNo} ORDER BY created_at DESC
+    </select>
+
+    <!--
+        问题修复：累计已退金额。
+        排除 FAILED 状态（通道明确拒绝的退款单不占额度）。
+        结果为 NULL 时（无任何退款单）COALESCE 返回 0。
+    -->
+    <select id="sumRefundedAmount" resultType="long">
+        SELECT COALESCE(SUM(refund_amount), 0)
+        FROM platform_refund_order
+        WHERE pay_no = #{payNo}
+        AND status != 'FAILED'
+    </select>
+
+    <!--
+        问题修复：检查是否存在进行中的退款单。
+        INIT / PROCESSING 均视为"进行中"，拒绝并发重复退款。
+    -->
+    <select id="existsActiveByPayNo" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM platform_refund_order
+        WHERE pay_no = #{payNo}
+        AND status IN ('INIT', 'PROCESSING')
+        LIMIT 1
+    </select>
+
+    <update id="updateStatus">
+        UPDATE platform_refund_order
+        SET status           = #{status},
+            action           = #{nextAction},
+            channel_trace_no = #{channelTraceNo},
+            updated_at       = NOW()
+        WHERE refund_no = #{refundNo}
+          AND status NOT IN ('SUCCESS', 'FAILED')
+    </update>
+
+    <sql id="adminWhere">
+        <where>
+            <if test="q.refundNo != null and q.refundNo != ''">
+                AND refund_no = #{q.refundNo}
+            </if>
+            <if test="q.payNo != null and q.payNo != ''">
+                AND pay_no = #{q.payNo}
+            </if>
+            <if test="q.channelCode != null and q.channelCode != ''">
+                AND channel_code = #{q.channelCode}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.channelTraceNo != null and q.channelTraceNo != ''">
+                AND channel_trace_no = #{q.channelTraceNo}
+            </if>
+            <if test="q.beginTime != null">
+                AND created_at &gt;= #{q.beginTime}
+            </if>
+            <if test="q.endTime != null">
+                AND created_at &lt;= #{q.endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByQuery" resultType="com.pay.domain.entity.PlatformRefundOrderDO">
+        SELECT * FROM platform_refund_order
+        <include refid="adminWhere"/>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pay.mapper.PlatformBindCardMapper">
+
+    <select id="selectByIdAndUserIdNullable" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card WHERE id = #{id} AND user_id = #{userId} LIMIT 1
+    </select>
+
+    <select id="selectByUserIdAndStatus" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE user_id = #{userId} AND status = #{status}
+        ORDER BY bound_at DESC, id DESC
+    </select>
+
+    <select id="selectLatestByUserIdChannelCodeAndStatusNullable" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE user_id = #{userId}
+          AND status = #{status}
+        ORDER BY bound_at DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectLatestByBindGroupNoAndStatusNullable" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE bind_group_no = #{bindGroupNo}
+          AND status = #{status}
+        ORDER BY bound_at DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectLatestByBindOrderNoAndStatusNullable" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE bind_order_no = #{bindOrderNo}
+          AND status = #{status}
+        ORDER BY bound_at DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectByBindGroupNo" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE bind_group_no = #{bindGroupNo}
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectByBindGroupNosAndStatus" resultType="com.pay.domain.entity.PlatformBindCardDO">
+        SELECT * FROM platform_bind_card
+        WHERE status = #{status}
+          AND bind_group_no IN
+          <foreach collection="bindGroupNos" item="bindGroupNo" open="(" separator="," close=")">
+              #{bindGroupNo}
+          </foreach>
+        ORDER BY bind_group_no ASC, bound_at DESC, id DESC
+    </select>
+
+    <select id="existsByUserIdAndChannelCodeAndMask" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM platform_bind_card
+        WHERE user_id          = #{userId}
+          AND channel_code     = #{channelCode}
+          AND bank_card_no_mask = #{bankCardNoMask}
+          AND status           = 'ACTIVE'
+    </select>
+
+    <insert id="insertIgnore" parameterType="com.pay.domain.entity.PlatformBindCardDO" useGeneratedKeys="true" keyProperty="id">
+		INSERT IGNORE INTO platform_bind_card (
+		user_id,
+		bind_group_no,
+		channel_code,
+		bind_order_no,
+		auth_code_enc,
+		bank_card_no_mask,
+		user_name,
+		mobile,
+		bank_name,
+		bank_branch_name,
+		bank_code,
+		bank_card_code,
+		bank_card_cnaps,
+		card_type,
+		pay_type_label,
+		status,
+		bound_at
+		) VALUES (
+		#{userId},
+		#{bindGroupNo},
+		#{channelCode},
+		#{bindOrderNo},
+		#{authCodeEnc},
+		#{bankCardNoMask},
+		#{userName},
+		#{mobile},
+		#{bankName},
+		#{bankBranchName},
+		#{bankCode},
+		#{bankCardCode},
+		#{bankCardCnaps},
+		#{cardType},
+		#{payTypeLabel},
+		#{status},
+		#{boundAt}
+		)
+	</insert>
+
+    <update id="disableActiveByUserChannelAndMaskExcludeBindOrder">
+        UPDATE platform_bind_card
+        SET status = 'DISABLED'
+        WHERE user_id = #{userId}
+          AND bind_group_no = #{channelCode}
+          AND status = 'ACTIVE'
+    </update>
+
+    <update id="disableActiveByBindGroupNos">
+        UPDATE platform_bind_card
+        SET status = 'DISABLED'
+        WHERE status = 'ACTIVE'
+          AND bind_group_no = #{bindGroupNo}
+    </update>
+
+    <update id="updateGroupByBindGroupNo">
+        UPDATE platform_bind_card
+        SET bind_group_no = #{bindGroupNo}
+        WHERE bind_group_no = #{bindGroupNo}
+    </update>
+
+    <update id="updateStatusByIdAndUserId">
+        UPDATE platform_bind_card
+        SET status = #{status}
+        WHERE id = #{id}
+          AND user_id = #{userId}
+    </update>
+</mapper>
