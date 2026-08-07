@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.pay</groupId>
+		<artifactId>payment-platform</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<artifactId>channel-adapter</artifactId>
+	<packaging>pom</packaging>
+	<description>
+		通道适配器汇总模块。
+		新增通道：在 modules 和 dependencies 各加一行即可，starter 无需改动。
+	</description>
+
+	<modules>
+		<!-- 星云数科-宝付 -->
+		<!-- <module>channel-adapter-xingyun</module> -->
+		<!-- 快付通 -->
+		<!-- <module>channel-adapter-kftv1</module> -->
+		<!-- 盛付通 -->
+		<!-- <module>channel-adapter-sftv1</module> -->
+		<!-- 快钱 -->
+		<!-- <module>channel-adapter-bill99</module> -->
+		<!-- 汇付宝 -->
+		<!-- <module>channel-adapter-heepay</module> -->
+		<!-- 盛迪嘉 -->
+		<!-- <module>channel-adapter-sdj</module> -->
+		<!-- 统统付 -->
+		<!-- <module>channel-adapter-sumpay</module> -->
+		<!-- 拉卡拉 -->
+		<!-- <module>channel-adapter-soa</module> -->
+		<!-- 融宝 -->
+		<!-- <module>channel-adapter-rongbao</module> -->
+		<!-- 融联汇聚 -->
+		<!-- <module>channel-adapter-rlhj</module> -->
+		<!-- 线下履约 -->
+		<module>channel-adapter-offline</module>
+		<!-- 中金 -->
+		<!-- <module>channel-adapter-cncp</module> -->
+		<!-- 富友 -->
+		<!-- <module>channel-adapter-fuiou</module> -->
+		<!-- 乐银高科 -->
+		<!-- <module>channel-adapter-lee</module> -->
+		<!-- 平安银行 -->
+		<!-- <module>channel-adapter-pingan</module> -->
+		<!-- 永川公证 -->
+		<!-- <module>channel-adapter-yongchuan</module> -->
+		<!-- 江西广培支付 -->
+		<!-- <module>channel-adapter-guangpei</module> -->
+		<!-- 丰赢公证（互联网公证） -->
+		<!-- <module>channel-adapter-fengwin</module> -->
+		<!-- 新增通道在此加一行 <module>channel-adapter-x</module> -->
+	</modules>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.pay</groupId>
+			<artifactId>payment-infrastructure</artifactId>
+			<version>${project.parent.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<dependency>
+			<groupId>com.alibaba.fastjson2</groupId>
+			<artifactId>fastjson2</artifactId>
+			<version>2.0.51</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.httpcomponents</groupId>
+			<artifactId>httpmime</artifactId>
+			<version>4.5.6</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.httpcomponents</groupId>
+			<artifactId>httpclient</artifactId>
+			<version>4.5.6</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-lang</groupId>
+			<artifactId>commons-lang</artifactId>
+			<version>2.6</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.12.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+		</dependency>
+	</dependencies>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.pay</groupId>
+				<artifactId>payment-domain</artifactId>
+				<version>${project.parent.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.pay</groupId>
+				<artifactId>payment-infrastructure</artifactId>
+				<version>${project.parent.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<configuration>
+					<archive>
+						<manifestEntries>
+							<Implementation-Version>${project.version}</Implementation-Version>
+						</manifestEntries>
+					</archive>
+				</configuration>
+			</plugin>
+			<!-- 子模块打包后将产物复制到 payment-application 的 plugins 目录 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-antrun-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>copy-jar-to-payment-application-plugins</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>run</goal>
+						</goals>
+						<configuration>
+							<target>
+								<mkdir dir="${project.basedir}/../plugins"/>
+								<copy file="${project.build.directory}/${project.build.finalName}.jar"
+									  tofile="${project.basedir}/../../plugins/${project.build.finalName}.jar"
+									  overwrite="true"
+									  failonerror="false"/>
+							</target>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.5.3</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+						<configuration>
+							<createDependencyReducedPom>false</createDependencyReducedPom>
+							<transformers>
+								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<manifestEntries>
+										<Implementation-Version>${project.version}</Implementation-Version>
+									</manifestEntries>
+								</transformer>
+							</transformers>
+							<filters>
+								<filter>
+									<artifact>*:*</artifact>
+									<excludes>
+										<exclude>META-INF/*.SF</exclude>
+										<exclude>META-INF/*.DSA</exclude>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
+							</filters>
+							<artifactSet>
+								<excludes>
+									<exclude>com.pay:payment-domain</exclude>
+									<exclude>com.pay:payment-infrastructure</exclude>
+									<exclude>org.projectlombok:lombok</exclude>
+									<exclude>org.springframework:*</exclude>
+									<exclude>org.springframework.boot:*</exclude>
+									<exclude>org.slf4j:*</exclude>
+									<exclude>ch.qos.logback:*</exclude>
+									<exclude>com.baomidou:*</exclude>
+									<exclude>org.mybatis:*</exclude>
+									<exclude>com.github.pagehelper:*</exclude>
+									<exclude>mysql:*</exclude>
+								</excludes>
+							</artifactSet>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+</project>
